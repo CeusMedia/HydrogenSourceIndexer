@@ -100,7 +100,7 @@ class HtmlRenderer
 
 	/**
 	 *	@access		public
-	 *	@param		array		$modules		...
+	 *	@param		array<string,ModuleDefinition>	$modules		...
 	 *	@return		static
 	 */
 	public function setModules( array $modules ): static

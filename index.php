@@ -4,7 +4,11 @@ use CeusMedia\HydrogenSourceIndexer\App;
 
 use CeusMedia\Common\UI\DevOutput as DevOutput;
 
-( include_once __DIR__.'/../../autoload.php' ) or die( 'Install packages using composer, first!' );
+$autoloadPath = __DIR__.'/../../autoload.php';
+if( !file_exists( $autoloadPath ) )
+	$autoloadPath = __DIR__.'/vendor/autoload.php';
+
+( include_once $autoloadPath ) or die( 'Install packages using composer, first!' );
 
 error_reporting( E_ALL );
 ini_set( 'display_errors', '1' );

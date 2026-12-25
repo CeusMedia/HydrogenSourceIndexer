@@ -7,6 +7,7 @@
 namespace CeusMedia\HydrogenSourceIndexer;
 
 use CeusMedia\HydrogenFramework\Environment\Resource\Module\Reader as HydrogenModuleReader;
+use CeusMedia\HydrogenFramework\Environment\Resource\Module\Definition as ModuleDefinition;
 use CeusMedia\Common\FS\File\RecursiveNameFilter as RecursiveFileNameIndex;
 
 use Exception;
@@ -48,7 +49,7 @@ class ModuleIndex
 	/**
 	 *	@access		public
 	 *	@param		integer|NULL	$mode		Index mode to set, see constants MODES
-	 *	@return		array
+	 *	@return		($mode is null ? array<string,ModuleDefinition|\stdClass> : ($mode is self::MODE_MINIMAL ? array<string,\stdClass> : array<string,ModuleDefinition>))
 	 */
 	public function index( ?int $mode = NULL ): array
 	{
@@ -67,11 +68,11 @@ class ModuleIndex
 			try{
 				$module	= HydrogenModuleReader::load( $entry->getPathname(), $id );
 				$module->path	= $modulePath;
-				unset( $module->isInstalled );
-				unset( $module->versionInstalled );
-				unset( $module->versionAvailable );
-				unset( $module->file );
-				unset( $module->uri );
+				if( ModuleDefinition::class === $module::class ){
+					unset( $module->isInstalled );
+					unset( $module->file );
+					unset( $module->uri );
+				}
 				switch( $mode ){
 					case self::MODE_MINIMAL:
 						$module	= (object) [
@@ -81,13 +82,15 @@ class ModuleIndex
 						];
 						break;
 					case self::MODE_REDUCED:
-						unset( $module->config );
-						unset( $module->files );
-						unset( $module->hooks );
-						unset( $module->links );
-						unset( $module->install );
-						unset( $module->sql );
-						unset( $module->jobs );
+						if( ModuleDefinition::class === $module::class ){
+							unset( $module->config );
+							unset( $module->files );
+							unset( $module->hooks );
+							unset( $module->links );
+							unset( $module->install );
+							unset( $module->sql );
+							unset( $module->jobs );
+						}
 						break;
 				}
 				$list[$id]	= $module;

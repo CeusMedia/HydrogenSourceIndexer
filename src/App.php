@@ -20,7 +20,7 @@ class App
 	/**	@var	ComposerSupport	$composerSupport		Component to read composer information */
 	protected ComposerSupport $composerSupport;
 
-	/**	@var	array			$neededComposerPackages	List of needed composer packages */
+	/**	@var	list<string>	$neededComposerPackages	List of needed composer packages */
 	protected array $neededComposerPackages		= [
 		'ceus-media/common',
 		'ceus-media/hydrogen-framework',
@@ -50,10 +50,8 @@ class App
 		$this->moduleIndex		= new ModuleIndex( $pathSource );
 		$this->moduleIndex->setMode( ModuleIndex::MODE_FULL );
 		$this->settings			= new IniReader( $pathSource );
-		$p	= new CliArgumentParser();
-		$p->parseArguments();
-		/** @var array $commands */
-		$commands	= $p->get( 'commands' );
+		/** @var list<string> $commands */
+		$commands	= CliArgumentParser::parseFromCurrentCall()[0];
 		$command	= current( $commands );
 		$pathTarget	= preg_replace( "@src/?$@", '', $this->pathSource );
 		switch( $command ){
@@ -77,7 +75,7 @@ class App
 				$renderer	= new HtmlRenderer();
 				$renderer->setSourcePath( $this->pathSource );
 				$renderer->setSettings( $this->settings );
-				$renderer->setModules( $this->moduleIndex->index() );
+				$renderer->setModules( $this->moduleIndex->index( ModuleIndex::MODE_FULL ) );
 				$renderer->setMode( ModuleIndex::MODE_FULL );
 				FileWriter::save( $pathTarget.'index.html', $renderer->render() );
 				echo 'Created index.html.'.PHP_EOL;

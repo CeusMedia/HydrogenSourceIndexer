@@ -57,6 +57,7 @@ class ModuleDescriptionRenderer
 		return $this;
 	}
 
+	/** @param array<string,string> $replacements */
 	protected static function multiPregReplace( string $content, array $replacements ): string
 	{
 		foreach( $replacements as $expression => $replacement ){

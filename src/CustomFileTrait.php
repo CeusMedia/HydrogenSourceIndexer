@@ -18,7 +18,7 @@ use function is_null;
 trait CustomFileTrait
 {
 	/**	@var	string|NULL		$pathSource */
-	protected ?string $pathSource;
+	protected ?string $pathSource	= NULL;
 
 	/**
 	 *	...
